@@ -41,6 +41,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://myfeeds.site/articles/is-blogging-still-worth-it/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://myfeeds.site/articles/pinterest-affiliate-links/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
