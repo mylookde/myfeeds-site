@@ -127,14 +127,14 @@ p{text-wrap:pretty}
 .open .lede b{color:#fff;font-weight:600}
 .hero .go{margin-top:20px}
 .stage{position:relative;z-index:2}
-.stage figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font-size:13px;color:var(--ink-3)}
+.sw-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font-size:13px;color:var(--ink-3)}
 .replay{font:500 13px/1.3 var(--sans);color:var(--ink-2);background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 .replay.off{visibility:hidden}
 @media (min-width:900px){
   .open{--spill:0px}
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);column-gap:56px;align-items:center;padding-block:36px 64px}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);column-gap:clamp(56px,7.5vw,112px);align-items:center;padding-block:36px 64px}
   .hero h1{font-size:clamp(2.6rem,3.3vw,3.15rem)}
-  .stage figcaption,.stage .replay{color:var(--ink)}
+  .sw-cap,.stage .replay{color:var(--ink)}
 }
 
 /* ===== the real MyFeeds card =====
@@ -169,9 +169,10 @@ p{text-wrap:pretty}
 @media (min-width:900px) and (max-width:1139px){.hero .row3{--myfeeds-grid-gap:10px;--myfeeds-price-size:13px;--myfeeds-old-price-size:13px}.hero .row3 .myfeeds-product-details{--myfeeds-details-px:8px}}
 
 /* ===== the hero switcher: every display the plugin has, one at a time.
-   On a wide screen the panels share one grid cell, so the stage keeps the
-   height of the tallest and nothing below moves; on a phone only the open
-   panel takes space. */
+   On a wide screen the panels share one grid cell, top-aligned: the arrows
+   stay put, each block sits right under them with its caption right under
+   it, and the hero keeps the height of the tallest, so nothing moves. On a
+   phone only the open panel takes space. */
 .sw-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-bottom:14px}
 .sw-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;padding:0;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 6px 16px -8px rgba(23,21,28,.6);transition:background .15s,transform .15s}
 .sw-btn:hover{background:#F1EFF5}
@@ -188,10 +189,9 @@ p{text-wrap:pretty}
 .mo .sw-panel.on{animation:sw-in .35s cubic-bezier(.16,1,.3,1)}
 @keyframes sw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (min-width:900px){
-  .sw-panels{align-items:center}
+  .sw-panels{align-items:start}
   .sw-panel:not(.on){display:block;visibility:hidden}
 }
-.stage:not([data-at="grid"]) .replay{display:none}
 
 /* the carousel, drawn like the plugin's (Splide, its arrows) */
 .hc{position:relative;--per:2;--hc-gap:10px;--myfeeds-card-radius:8px;--myfeeds-card-hover-radius:8px;--myfeeds-img-bg:#fff;--myfeeds-card-shadow:0 0 5px 2px rgba(0,0,0,.06),0 18px 30px -18px rgba(23,21,28,.45)}
@@ -325,7 +325,6 @@ p{text-wrap:pretty}
   .hero .myfeeds-display--c3 .is-favourite .myfeeds-product-details::after{content:"";order:4;height:14px;flex:none}
   .hero .myfeeds-display--c3 .is-favourite .myfeeds-pick-cta{margin:auto 16px 16px}
 }
-.hero .myfeeds-display .myfeeds-pick-note{color:var(--on-violet);opacity:1}
 
 /* the nightly sync, drawn on top of the real card (aria-hidden extras that
    never change the card's box; only transform/opacity move) */
@@ -570,6 +569,10 @@ figure figcaption{margin-top:14px;font-size:13px;color:var(--ink-3)}
 /* the look in the hero: the outfit, no list (the block's "Show list" off),
    picture and price in each dot's card */
 .hl{width:min(100%,340px);margin:0 auto}
+.sw-panel[data-k="look"] .sw-cap{width:min(100%,340px);margin-inline:auto}
+/* the stage reaches into the right gutter where there is room for it */
+@media (min-width:1100px){.hero .stage{margin-right:-24px}}
+@media (min-width:1300px){.hero .stage{margin-right:-56px}}
 .myfeeds-look__shot{display:block;width:100%;height:140px;margin:0 0 6px;object-fit:contain;border-radius:6px;background:#fff}
 
 /* four of the dashboard's insight cards, rebuilt small: the plugin's own
@@ -789,7 +792,7 @@ footer a{color:#fff;text-underline-offset:3px}
 .strike,.open .under{background:var(--orange)}
 .close .next li::before,.close .ticks li::before{border-color:var(--orange)}
 .vio+.close{box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-@media (min-width:900px){.open .stage figcaption,.open .stage .replay{color:var(--on-violet)}}
+@media (min-width:900px){.open .sw-cap,.open .stage .replay{color:var(--on-violet)}}
 </style>
 <script data-goatcounter="https://myfeeds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -853,21 +856,25 @@ footer a{color:#fff;text-underline-offset:3px}
           <div class="myfeeds-product-card sale"><span class="mx-edge" aria-hidden="true"></span><div class="myfeeds-product-image"><div class="myfeeds-discount-badge">-26%</div><img src="/assets/home/sneaker-black-hightop.webp" width="400" height="400" alt="Black leather high-top sneaker"><span class="mx-scan" aria-hidden="true"></span><span class="mx-chip" aria-hidden="true"><span class="mx-ic"><i class="mx-spin"></i><i class="mx-tick"></i></span><span class="mx-tx"><span class="t-sync">Syncing prices</span><span class="t-done">Price updated</span></span></span></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Arlo &amp; Finch</div><div class="myfeeds-product-title">Court High-Top Leather Black</div><div class="myfeeds-product-price"><span class="myfeeds-old-price">$129.00</span> <span class="myfeeds-current-price has-discount">$96.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Kicks Corner</div></div></div>
           <div class="myfeeds-product-card"><span class="mx-edge" aria-hidden="true"></span><div class="myfeeds-product-image"><img src="/assets/home/backpack-trail.webp" width="400" height="400" loading="lazy" alt="Trail backpack in sage green"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Fieldmade</div><div class="myfeeds-product-title">Trail Pack 28 L Sage</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$74.00</span></div><div class="myfeeds-shipping-info">Shipping costs may apply</div><div class="myfeeds-merchant">Basecamp Outfitters</div></div></div>
         </div>
+        <p class="sw-cap"><span>Example products, sample prices.</span><button type="button" class="replay off" id="replay">Replay the sync</button></p>
         </div>
         <div class="sw-panel" data-k="carousel" data-name="Carousel" role="group" aria-label="Carousel">
         <div class="hc" data-hc><div class="hc-view"><div class="hc-list"><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/hoodie-heather-grey.webp" width="400" height="400" loading="lazy" alt="Heavyweight hoodie in heather grey"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Halden</div><div class="myfeeds-product-title">Heavyweight Hoodie Heather Grey</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$58.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Northside Supply</div></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><div class="myfeeds-discount-badge">-26%</div><img src="/assets/home/sneaker-black-hightop.webp" width="400" height="400" loading="lazy" alt="Black leather high-top sneaker"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Arlo &amp; Finch</div><div class="myfeeds-product-title">Court High-Top Leather Black</div><div class="myfeeds-product-price"><span class="myfeeds-old-price">$129.00</span> <span class="myfeeds-current-price has-discount">$96.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Kicks Corner</div></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/backpack-trail.webp" width="400" height="400" loading="lazy" alt="Trail backpack in sage green"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Fieldmade</div><div class="myfeeds-product-title">Trail Pack 28 L Sage</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$74.00</span></div><div class="myfeeds-shipping-info">Shipping costs may apply</div><div class="myfeeds-merchant">Basecamp Outfitters</div></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/tee-boxy-offwhite.webp" width="400" height="400" loading="lazy" alt="Boxy tee in off-white"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Common Thread</div><div class="myfeeds-product-title">Boxy Heavy Tee Off-White</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$32.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Northside Supply</div></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><div class="myfeeds-discount-badge">-20%</div><img src="/assets/home/sneaker-white-lowtop.webp" width="400" height="400" loading="lazy" alt="White leather low-top sneaker"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Arlo &amp; Finch</div><div class="myfeeds-product-title">Court Low-Top Leather White</div><div class="myfeeds-product-price"><span class="myfeeds-old-price">$110.00</span> <span class="myfeeds-current-price has-discount">$88.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Kicks Corner</div></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/beanie-knit-navy.webp" width="400" height="400" loading="lazy" alt="Ribbed knit beanie in navy"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Fieldmade</div><div class="myfeeds-product-title">Ribbed Merino Beanie Navy</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$28.00</span></div><div class="myfeeds-shipping-info">Shipping costs may apply</div><div class="myfeeds-merchant">Basecamp Outfitters</div></div></div></div></div><button type="button" class="hc-arrow hc-prev" aria-label="Previous products"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><path d="m15.5 0.932-4.3 4.38 14.5 14.6-14.5 14.5 4.3 4.4 14.6-14.6 4.4-4.3-4.4-4.4-14.6-14.6z"></path></svg></button><button type="button" class="hc-arrow hc-next" aria-label="Next products"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><path d="m15.5 0.932-4.3 4.38 14.5 14.6-14.5 14.5 4.3 4.4 14.6-14.6 4.4-4.3-4.4-4.4-14.6-14.6z"></path></svg></button></div>
+        <p class="sw-cap"><span>Example products, sample prices.</span></p>
         </div>
         <div class="sw-panel" data-k="recommendation" data-name="Recommendation card" role="group" aria-label="Recommendation card">
-        <div class="myfeeds-product-grid myfeeds-display myfeeds-display--b1"><div class="myfeeds-display__list has-one has-no-favourite"><div class="myfeeds-product-card"><div class="myfeeds-product-image"><div class="myfeeds-discount-badge">-20%</div><img src="/assets/home/sneaker-white-lowtop.webp" width="400" height="400" loading="lazy" alt="White leather low-top sneaker"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Arlo &amp; Finch</div><div class="myfeeds-product-title">Arlo &amp; Finch Court Low-Top Leather White</div><div class="myfeeds-product-price"><span class="myfeeds-old-price">$110.00</span> <span class="myfeeds-current-price has-discount">$88.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Kicks Corner</div><div class="myfeeds-pick-label">Our pick</div><div class="myfeeds-pick-reason">Clean leather that goes with almost everything you own.</div><span class="myfeeds-pick-cta">View at Kicks Corner</span></div></div></div><div class="myfeeds-pick-note">Paid links: we may earn a commission.</div></div>
+        <div class="myfeeds-product-grid myfeeds-display myfeeds-display--b1"><div class="myfeeds-display__list has-one has-no-favourite"><div class="myfeeds-product-card"><div class="myfeeds-product-image"><div class="myfeeds-discount-badge">-20%</div><img src="/assets/home/sneaker-white-lowtop.webp" width="400" height="400" loading="lazy" alt="White leather low-top sneaker"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Arlo &amp; Finch</div><div class="myfeeds-product-title">Arlo &amp; Finch Court Low-Top Leather White</div><div class="myfeeds-product-price"><span class="myfeeds-old-price">$110.00</span> <span class="myfeeds-current-price has-discount">$88.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Kicks Corner</div><div class="myfeeds-pick-label">Our pick</div><div class="myfeeds-pick-reason">Clean leather that goes with almost everything you own.</div><span class="myfeeds-pick-cta">View at Kicks Corner</span></div></div></div></div>
+        <p class="sw-cap"><span>Example products, sample prices.</span></p>
         </div>
         <div class="sw-panel" data-k="comparison" data-name="Comparison table" role="group" aria-label="Comparison table">
-        <div class="myfeeds-product-grid myfeeds-display myfeeds-display--c3"><div class="myfeeds-display__list"><div class="myfeeds-product-card is-favourite"><div class="myfeeds-product-image"><img src="/assets/home/hoodie-heather-grey.webp" width="400" height="400" loading="lazy" alt="Heavyweight hoodie in heather grey"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Halden</div><div class="myfeeds-product-title">Halden Heavyweight Hoodie Heather Grey</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$58.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Northside Supply</div><div class="myfeeds-pick-label">Our pick</div><span class="myfeeds-pick-cta">View at Northside Supply</span></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/beanie-knit-navy.webp" width="400" height="400" loading="lazy" alt="Ribbed knit beanie in navy"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Fieldmade</div><div class="myfeeds-product-title">Fieldmade Ribbed Merino Beanie Navy</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$28.00</span></div><div class="myfeeds-shipping-info">Shipping costs may apply</div><div class="myfeeds-merchant">Basecamp Outfitters</div><div class="myfeeds-pick-label">Budget pick</div><span class="myfeeds-pick-cta">View at Basecamp Outfitters</span></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/backpack-trail.webp" width="400" height="400" loading="lazy" alt="Trail backpack in sage green"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Fieldmade</div><div class="myfeeds-product-title">Fieldmade Trail Pack 28 L Sage</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$74.00</span></div><div class="myfeeds-shipping-info">Shipping costs may apply</div><div class="myfeeds-merchant">Basecamp Outfitters</div><div class="myfeeds-pick-label">Premium pick</div><span class="myfeeds-pick-cta">View at Basecamp Outfitters</span></div></div></div><div class="myfeeds-pick-note">Paid links: we may earn a commission.</div></div>
+        <div class="myfeeds-product-grid myfeeds-display myfeeds-display--c3"><div class="myfeeds-display__list"><div class="myfeeds-product-card is-favourite"><div class="myfeeds-product-image"><img src="/assets/home/hoodie-heather-grey.webp" width="400" height="400" loading="lazy" alt="Heavyweight hoodie in heather grey"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Halden</div><div class="myfeeds-product-title">Halden Heavyweight Hoodie Heather Grey</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$58.00</span></div><div class="myfeeds-shipping-info">Free Shipping</div><div class="myfeeds-merchant">Northside Supply</div><div class="myfeeds-pick-label">Our pick</div><span class="myfeeds-pick-cta">View at Northside Supply</span></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/beanie-knit-navy.webp" width="400" height="400" loading="lazy" alt="Ribbed knit beanie in navy"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Fieldmade</div><div class="myfeeds-product-title">Fieldmade Ribbed Merino Beanie Navy</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$28.00</span></div><div class="myfeeds-shipping-info">Shipping costs may apply</div><div class="myfeeds-merchant">Basecamp Outfitters</div><div class="myfeeds-pick-label">Budget pick</div><span class="myfeeds-pick-cta">View at Basecamp Outfitters</span></div></div><div class="myfeeds-product-card"><div class="myfeeds-product-image"><img src="/assets/home/backpack-trail.webp" width="400" height="400" loading="lazy" alt="Trail backpack in sage green"></div><div class="myfeeds-product-details"><div class="myfeeds-product-brand">Fieldmade</div><div class="myfeeds-product-title">Fieldmade Trail Pack 28 L Sage</div><div class="myfeeds-product-price"><span class="myfeeds-current-price">$74.00</span></div><div class="myfeeds-shipping-info">Shipping costs may apply</div><div class="myfeeds-merchant">Basecamp Outfitters</div><div class="myfeeds-pick-label">Premium pick</div><span class="myfeeds-pick-cta">View at Basecamp Outfitters</span></div></div></div></div>
+        <p class="sw-cap"><span>Example products, sample prices.</span></p>
         </div>
         <div class="sw-panel" data-k="look" data-name="Shop the look" role="group" aria-label="Shop the look: tap a dot">
         <div class="myfeeds-look hl"><div class="myfeeds-look__stage"><img class="myfeeds-look__img" src="/assets/home/look-flatlay-600.webp" srcset="/assets/home/look-flatlay-600.webp 600w, /assets/home/look-flatlay-1000.webp 1000w" sizes="340px" width="1000" height="1250" loading="lazy" alt="A flat-lay of an outfit: grey hoodie, off-white tee, navy beanie, white sneakers and a canvas tote bag."><details class="myfeeds-look__pt is-right" name="lk-hero" data-lk="hero-hoodie" style="left:33%;top:31%"><summary class="myfeeds-look__dot" aria-label="1. Halden Heavyweight Hoodie Heather Grey"><span aria-hidden="true">1</span></summary><span class="myfeeds-look__card"><img class="myfeeds-look__shot" src="/assets/home/hoodie-heather-grey.webp" width="220" height="140" loading="lazy" alt=""><span class="myfeeds-look__brand">Halden</span><span class="myfeeds-look__name">Heavyweight Hoodie Heather Grey</span><span class="myfeeds-look__price"><span class="myfeeds-look__now">$58.00</span></span><span class="myfeeds-look__go">View at Northside Supply</span></span></details><details class="myfeeds-look__pt is-left" name="lk-hero" data-lk="hero-tee" style="left:72%;top:30%"><summary class="myfeeds-look__dot" aria-label="2. Common Thread Boxy Heavy Tee Off-White"><span aria-hidden="true">2</span></summary><span class="myfeeds-look__card"><img class="myfeeds-look__shot" src="/assets/home/tee-boxy-offwhite.webp" width="220" height="140" loading="lazy" alt=""><span class="myfeeds-look__brand">Common Thread</span><span class="myfeeds-look__name">Boxy Heavy Tee Off-White</span><span class="myfeeds-look__price"><span class="myfeeds-look__now">$32.00</span></span><span class="myfeeds-look__go">View at Northside Supply</span></span></details><details class="myfeeds-look__pt is-left" name="lk-hero" data-lk="hero-beanie" style="left:77%;top:54%"><summary class="myfeeds-look__dot" aria-label="3. Fieldmade Ribbed Merino Beanie Navy"><span aria-hidden="true">3</span></summary><span class="myfeeds-look__card"><img class="myfeeds-look__shot" src="/assets/home/beanie-knit-navy.webp" width="220" height="140" loading="lazy" alt=""><span class="myfeeds-look__brand">Fieldmade</span><span class="myfeeds-look__name">Ribbed Merino Beanie Navy</span><span class="myfeeds-look__price"><span class="myfeeds-look__now">$28.00</span></span><span class="myfeeds-look__go">View at Basecamp Outfitters</span></span></details><details class="myfeeds-look__pt is-left is-up" name="lk-hero" data-lk="hero-white" style="left:77%;top:90%"><summary class="myfeeds-look__dot" aria-label="4. Arlo &amp; Finch Court Low-Top Leather White"><span aria-hidden="true">4</span></summary><span class="myfeeds-look__card"><img class="myfeeds-look__shot" src="/assets/home/sneaker-white-lowtop.webp" width="220" height="140" loading="lazy" alt=""><span class="myfeeds-look__brand">Arlo &amp; Finch</span><span class="myfeeds-look__name">Court Low-Top Leather White</span><span class="myfeeds-look__price"><span class="myfeeds-look__now">$88.00</span> <s class="myfeeds-look__was">$110.00</s></span><span class="myfeeds-look__go">View at Kicks Corner</span></span></details></div></div>
+        <p class="sw-cap"><span>Example products, sample prices.</span></p>
         </div>
         </div>
-        <figcaption><span>Example products, sample prices.</span><button type="button" class="replay off" id="replay">Replay the sync</button></figcaption>
       </figure>
     </section>
   </div>
@@ -1491,8 +1498,6 @@ footer a{color:#fff;text-underline-offset:3px}
       d.addEventListener('toggle', function () {
         if (!d.open) return;
         shut(d);
-        // Opened by the page (the hero look shows its first card), not by a reader.
-        if (d.hasAttribute('data-quiet')) { d.removeAttribute('data-quiet'); return; }
         var k = d.getAttribute('data-lk');
         if (!seen[k]) { seen[k] = 1; count(P + 'look-dot-' + k); }
       });
@@ -1716,9 +1721,6 @@ footer a{color:#fff;text-underline-offset:3px}
     name.textContent = panels[at].getAttribute('data-name');
     fig.setAttribute('data-at', k);
     if (!seen[k]) { seen[k] = 1; if (window.mfCount) window.mfCount('home/hero-' + k); }
-    // The look opens its first dot, so its picture and price show at once.
-    var pt = panels[at].querySelector('.myfeeds-look__pt');
-    if (pt && !panels[at].querySelector('.myfeeds-look__pt[open]')) { pt.setAttribute('data-quiet', ''); pt.open = true; }
   }
   [].forEach.call(fig.querySelectorAll('[data-sw]'), function (b) {
     b.addEventListener('click', function () { go(at + Number(b.getAttribute('data-sw'))); });
