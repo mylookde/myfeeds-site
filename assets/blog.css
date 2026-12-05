@@ -203,3 +203,8 @@
 .bl-side-box{background:var(--soft);border-radius:12px;padding:18px 18px 16px}
 .bl-side-box p{font:400 14.5px/1.5 var(--sans);color:var(--ink-2);margin-bottom:10px}
 .bl-side-box b{display:block;margin-bottom:4px;font:800 1.05rem/1.2 var(--display);color:var(--ink)}
+
+/* real screenshots in a browser frame (05.12.) */
+.bl-shot .browser img{border-radius:0}
+.bl-two p:not(.bl-k){margin:0;font:400 16.5px/1.6 var(--sans);color:var(--ink-2)}
+.bl-two .bl-k{margin-bottom:8px}
