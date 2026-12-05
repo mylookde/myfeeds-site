@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="p:domain_verify" content="0f13dbb87c7b78ab08817667740c2df2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MyFeeds - Make your blog shoppable</title>
-<meta name="description" content="Pick products from the shops you're an affiliate for, right in the WordPress editor. Your readers get a little shop in your post, and the prices keep themselves current. Free to start.">
+<title>MyFeeds - Affiliate product cards for WordPress blogs</title>
+<meta name="description" content="A row of plain affiliate links is easy to scroll past. MyFeeds puts the products you recommend into your WordPress posts with picture and current price.">
 <link rel="canonical" href="https://myfeeds.site/">
 <meta name="theme-color" content="#5B45A8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyFeeds">
 <meta property="og:url" content="https://myfeeds.site/">
-<meta property="og:title" content="MyFeeds - Make your blog shoppable">
-<meta property="og:description" content="Products from the shops you're an affiliate for, as a little shop in your post. Prices keep themselves current. A WordPress plugin, free to start.">
+<meta property="og:title" content="Turn your blog&#39;s affiliate links into eye-catching product cards readers actually click.">
+<meta property="og:description" content="A row of plain affiliate links is easy to scroll past. MyFeeds puts the products you recommend into your WordPress posts with picture and current price.">
 <meta property="og:image" content="https://myfeeds.site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://myfeeds.site/">
-<meta name="twitter:title" content="MyFeeds - Make your blog shoppable">
-<meta name="twitter:description" content="Products from the shops you're an affiliate for, as a little shop in your post. Prices keep themselves current. A WordPress plugin, free to start.">
+<meta name="twitter:title" content="Turn your blog&#39;s affiliate links into eye-catching product cards readers actually click.">
+<meta name="twitter:description" content="A row of plain affiliate links is easy to scroll past. MyFeeds puts the products you recommend into your WordPress posts with picture and current price.">
 <meta name="twitter:image" content="https://myfeeds.site/assets/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://myfeeds.site/#organization","name":"MyFeeds","alternateName":"MyFeeds WordPress plugin","description":"WordPress plugin for affiliate product cards","url":"https://myfeeds.site/","logo":{"@type":"ImageObject","url":"https://myfeeds.site/logo.png"},"sameAs":["https://wordpress.org/plugins/myfeeds-affiliate-feed-manager/","https://github.com/mylookde/MyFeeds-Free"]},{"@type":"WebSite","@id":"https://myfeeds.site/#website","url":"https://myfeeds.site/","name":"MyFeeds","publisher":{"@id":"https://myfeeds.site/#organization"}},{"@type":"SoftwareApplication","@id":"https://myfeeds.site/#software","name":"MyFeeds","url":"https://myfeeds.site/","image":"https://myfeeds.site/logo.png","operatingSystem":"WordPress","applicationCategory":"BusinessApplication","downloadUrl":"https://wordpress.org/plugins/myfeeds-affiliate-feed-manager/","description":"A WordPress plugin for affiliate sites. Pick products from the product feeds of the shops you're an affiliate for, right in the block editor, and they appear as product cards in your post. Prices refresh every night. Paid plans add every product source at once, a design editor, click reports and a shop of your own on your site.","publisher":{"@id":"https://myfeeds.site/#organization"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://myfeeds.site/#plan-free"},{"@type":"Offer","name":"Pro Monthly","price":"12","priceCurrency":"USD","url":"https://myfeeds.site/#plan-pro"},{"@type":"Offer","name":"Pro Annual","price":"99","priceCurrency":"USD","url":"https://myfeeds.site/#plan-pro"},{"@type":"Offer","name":"Pro Annual, unlimited sites","price":"249","priceCurrency":"USD","url":"https://myfeeds.site/#plan-pro"},{"@type":"Offer","name":"Shop Monthly","price":"39","priceCurrency":"USD","url":"https://myfeeds.site/#plan-ecommerce"},{"@type":"Offer","name":"Shop Annual","price":"329","priceCurrency":"USD","url":"https://myfeeds.site/#plan-ecommerce"},{"@type":"Offer","name":"Shop Annual, unlimited sites","price":"799","priceCurrency":"USD","url":"https://myfeeds.site/#plan-ecommerce"}]}]}</script>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -120,7 +120,7 @@ p{text-wrap:pretty}
 @media (min-width:900px) and (max-width:1099px){.nav{gap:16px;font-size:14.5px;margin-right:4px}}
 .hero{display:grid;gap:22px;padding-block:10px 0}
 .eyebrow{font-size:14px;font-weight:600}
-.hero h1{font-size:clamp(2.55rem,10.6vw,5rem);line-height:.96;margin-block:8px 16px}
+.hero h1{font-size:clamp(2rem,8vw,3rem);line-height:1.02;margin-block:8px 16px}
 .ll{position:relative;display:inline-block;white-space:nowrap}
 .strike{position:absolute;left:-.04em;right:-.04em;top:.56em;height:.075em;margin-top:-.0375em;background:var(--ink);border-radius:2px;pointer-events:none;transform-origin:left center}
 .lede{font-size:clamp(1.06rem,2.6vw,1.22rem);max-width:35ch}
@@ -136,7 +136,7 @@ p{text-wrap:pretty}
 @media (min-width:900px){
   .open{--spill:0px}
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);column-gap:56px;align-items:center;padding-block:36px 64px}
-  .hero h1{font-size:clamp(3.4rem,4.6vw,4rem)}
+  .hero h1{font-size:clamp(2.6rem,3.3vw,3.15rem)}
   .stage figcaption,.stage .replay{color:var(--ink)}
 }
 
@@ -670,9 +670,8 @@ footer a{color:#fff;text-underline-offset:3px}
   <div class="wrap">
     <section class="hero" aria-labelledby="h-hero">
       <div class="hero-copy">
-        <p class="eyebrow">For bloggers who earn with affiliate links</p>
-        <h1 id="h-hero">Look like a shop, not a <span class="ll">link list<span class="strike" aria-hidden="true"></span></span>.</h1>
-        <p class="lede">Pick products from <b>the shops you're an affiliate for</b>, right in the WordPress editor. Your readers get a little shop in your post and buy at that shop through your link. The prices keep themselves current.</p>
+        <h1 id="h-hero">Turn your blog's <span class="ll">affiliate links<span class="strike" aria-hidden="true"></span></span> into eye&#8209;catching product cards readers actually click.</h1>
+        <p class="lede">A row of plain affiliate links is easy to scroll past. MyFeeds puts the products you recommend into your WordPress posts with picture and current price, picked from <b>your affiliate shops</b> while you write, so readers see what you recommend and buy it through your link.</p>
         <div class="go">
           <a class="cta" data-cta="hero" id="hero-cta" href="#pricing">Add product cards to my posts</a>
           <p class="calm">Free plugin to start. Paid plans from $12 a month, each with a 14-day free trial.</p>
@@ -1146,7 +1145,7 @@ footer a{color:#fff;text-underline-offset:3px}
 <section class="close" id="end" aria-labelledby="h-end">
   <div class="wrap close-in">
     <div>
-      <h2 id="h-end">Make your next post look like a shop.</h2>
+      <h2 id="h-end">Give your next post product cards readers actually click.</h2>
       <div class="go">
         <a class="cta" data-cta="final" href="https://checkout.freemius.com/plugin/21336/plan/35610/?trial=true&amp;billing_cycle=monthly&amp;billing_cycle_selector=list">Start my 14-day Pro trial</a>
         <p class="calm">14 days free, then $12 a month, or less with a yearly plan. Cancel before the trial ends and you pay nothing.</p>
@@ -1461,7 +1460,7 @@ footer a{color:#fff;text-underline-offset:3px}
 (function () {
   // The one opening moment, from /pin/look-like-a-shop/. The cards are on screen
   // from the first frame, in their "before" state (one price, no badge).
-  // A line goes through "link list" and runs on into the top edge of each
+  // A line goes through "affiliate links" and runs on into the top edge of each
   // card; then the nightly sync runs on the sneaker. Transform and opacity
   // only. Without the "mx" class the CSS is the end state; any failure
   // lands there.
