@@ -208,3 +208,24 @@
 .bl-shot .browser img{border-radius:0}
 .bl-two p:not(.bl-k){margin:0;font:400 16.5px/1.6 var(--sans);color:var(--ink-2)}
 .bl-two .bl-k{margin-bottom:8px}
+
+/* reading pattern illustration, card anatomy, picks at a glance (06.12.) */
+.bl-scan{display:block;width:100%;height:auto}
+.bl-anat{display:grid;gap:22px;align-items:center;padding:22px;background:var(--paper-2);border-radius:14px}
+@media (min-width:640px){.bl-anat{grid-template-columns:250px 1fr;gap:34px;padding:28px 32px}}
+.bl-anat-card{--myfeeds-grid-gap:0px;--myfeeds-grid-padding-y:0px;--myfeeds-card-radius:10px;--myfeeds-img-ratio:100%;--myfeeds-img-bg:#fff;justify-content:center;margin:0}
+.bl-anat-card .myfeeds-product-card{width:100%;max-width:250px}
+.bl-anat ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.bl-anat li{position:relative;margin:0;padding-left:40px;font:600 16.5px/1.35 var(--sans);color:var(--ink)}
+.bl-anat li::before{content:"";position:absolute;left:0;top:.6em;width:26px;height:4px;border-radius:2px;background:#FC9000}
+.bl-anat li span{display:block;margin-top:2px;font:400 15px/1.45 var(--sans);color:var(--ink-2)}
+.bl-glance{background:#fff;border-radius:14px;padding:20px 18px 16px;box-shadow:0 0 0 2px #E4DEF7}
+.bl-glance .bl-k{margin-bottom:10px}
+.bl-glance table{width:100%;border-collapse:collapse;font:400 15px/1.35 var(--sans);color:var(--ink-2)}
+.bl-glance th,.bl-glance td{padding:10px 8px;border-top:1px solid #EFEDF4;text-align:left;vertical-align:middle}
+.bl-glance thead th{border-top:0;padding-top:0;font:600 12px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.bl-glance tbody th{font-weight:600;color:var(--ink)}
+.bl-glance tbody th img{float:left;width:44px;height:44px;margin:-4px 12px -4px 0;object-fit:contain;border-radius:8px;background:#F7F6FA}
+.bl-glance b{color:var(--ink)}
+.bl-glance s{color:var(--ink-3);font-size:13px}
+@media (max-width:560px){.bl-glance .bl-g-for{display:none}.bl-glance tbody th img{width:36px;height:36px}}
