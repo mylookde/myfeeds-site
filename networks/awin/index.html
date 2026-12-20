@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="p:domain_verify" content="0f13dbb87c7b78ab08817667740c2df2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Get your AWIN product feed into WordPress - Step by step</title>
+<title>AWIN product feed (data feed) into WordPress, step by step</title>
 <meta name="description" content="Where AWIN's Create-a-Feed tool is, which columns to tick so your tracking link comes along, and how to add the feed link to WordPress with the MyFeeds plugin.">
 <link rel="canonical" href="https://myfeeds.site/networks/awin/">
 <meta name="theme-color" content="#5B45A8">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MyFeeds">
 <meta property="og:url" content="https://myfeeds.site/networks/awin/">
-<meta property="og:title" content="Get your AWIN product feed into WordPress - Step by step">
+<meta property="og:title" content="AWIN product feed (data feed) into WordPress, step by step">
 <meta property="og:description" content="Where AWIN's Create-a-Feed tool is, which columns to tick, and how to add the feed link to WordPress.">
 <meta property="og:image" content="https://myfeeds.site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://myfeeds.site/networks/awin/">
-<meta name="twitter:title" content="Get your AWIN product feed into WordPress - Step by step">
+<meta name="twitter:title" content="AWIN product feed (data feed) into WordPress, step by step">
 <meta name="twitter:description" content="Where AWIN's Create-a-Feed tool is, which columns to tick, and how to add the feed link to WordPress.">
 <meta name="twitter:image" content="https://myfeeds.site/assets/og-image.png">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -55,6 +55,22 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there an AWIN plugin for WordPress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AWIN's own plugin, Awin Data Feed, imports your AWIN feed and shows the products in widgets and shortcodes. MyFeeds reads the same feed link and puts the products into your posts as cards, and it takes feeds from other networks the same way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AWIN have a product feed API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AWIN's Publisher API hands out a shop's feed in Google's layout as JSON Lines, with a token sent along with every request (as of September 2026). For a blog, the download link from Create-a-Feed is simpler: it already carries your key, so you paste one link and MyFeeds reads it every night."
+          }
+        },
         {
           "@type": "Question",
           "name": "The link worked. Now the import fails.",
@@ -290,6 +306,14 @@
         <h3 class="sub-h">More questions</h3>
         <div class="faq">
           <details name="faq">
+            <summary>Is there an AWIN plugin for WordPress?</summary>
+            <div class="a"><p>Yes. AWIN's own plugin, Awin Data Feed, imports your AWIN feed and shows the products in widgets and shortcodes.</p><p>MyFeeds reads the same feed link and puts the products into your posts as cards, and it takes feeds from other networks the same way.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Does AWIN have a product feed API?</summary>
+            <div class="a"><p>Yes. AWIN's Publisher API hands out a shop's feed in Google's layout as JSON Lines, with a token sent along with every request (as of September 2026).</p><p>For a blog, the download link from Create-a-Feed is simpler: it already carries your key, so you paste one link and MyFeeds reads it every night.</p></div>
+          </details>
+          <details name="faq">
             <summary>The link worked. Now the import fails.</summary>
             <div class="a"><p>Wait an hour, then click <span class="ui">Reimport</span> once.</p><p>A likely cause is AWIN's download limit: five downloads at once, and five identical requests within an hour (as of October 2026).</p></div>
           </details>
@@ -305,7 +329,7 @@
       </div>
 
       <div class="sources">
-        <p class="k">Sources, read in October 2026</p>
+        <p class="k">Sources, read in October 2026 unless noted</p>
         <ol>
           <li><a href="https://help.awin.com/developers/docs/downloading-feeds-using-create-a-feed" rel="noopener">Downloading feeds using Create-a-Feed</a> (Awin)</li>
           <li><a href="https://success.awin.com/articles/en_US/Knowledge/How-can-I-access-a-Product-Feed" rel="noopener">How to access a product data feed</a> (Awin)</li>
@@ -314,6 +338,8 @@
           <li><a href="https://help.awin.com/developers/docs/product-feed-list-download" rel="noopener">Product Feed List Download</a> (Awin)</li>
           <li><a href="https://help.awin.com/developers/docs/enhanced-feeds-publisher-faq" rel="noopener">Enhanced Feeds Publisher Column Descriptions</a> (Awin)</li>
           <li><a href="https://success.awin.com/articles/en_US/Knowledge/Click-References-Report" rel="noopener">Click References Report</a> (Awin)</li>
+          <li><a href="https://help.awin.com/apidocs/retail-publisher-productapidocumentation-1" rel="noopener">Publisher product API</a> (Awin, read in September 2026)</li>
+          <li><a href="https://wordpress.org/plugins/awin-data-feed/" rel="noopener">Awin Data Feed</a> (WordPress.org, read in December 2026)</li>
         </ol>
       </div>
     </div>
