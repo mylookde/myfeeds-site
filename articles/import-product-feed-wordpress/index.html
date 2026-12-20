@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="p:domain_verify" content="0f13dbb87c7b78ab08817667740c2df2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>How to import a shop's affiliate product feed into WordPress</title>
-<meta name="description" content="For bloggers with affiliate links, not shop owners: what a product feed is, when you can skip it, where your network keeps it and how it gets into WordPress.">
+<title>How to import an affiliate product feed into a WordPress blog</title>
+<meta name="description" content="For bloggers, not shop owners: what an affiliate product feed or datafeed is, when to skip it, where your network keeps it and how to import it into WordPress.">
 <link rel="canonical" href="https://myfeeds.site/articles/import-product-feed-wordpress/">
 <meta name="theme-color" content="#5B45A8">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MyFeeds">
 <meta property="og:url" content="https://myfeeds.site/articles/import-product-feed-wordpress/">
-<meta property="og:title" content="How to import a shop's affiliate product feed into WordPress">
+<meta property="og:title" content="How to import an affiliate product feed into a WordPress blog">
 <meta property="og:description" content="What a product feed is, when you can skip it, where your affiliate network keeps it and how it gets into WordPress.">
 <meta property="og:image" content="https://myfeeds.site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://myfeeds.site/articles/import-product-feed-wordpress/">
-<meta name="twitter:title" content="How to import a shop's affiliate product feed into WordPress">
+<meta name="twitter:title" content="How to import an affiliate product feed into a WordPress blog">
 <meta name="twitter:description" content="What a product feed is, when you can skip it, where your affiliate network keeps it and how it gets into WordPress.">
 <meta name="twitter:image" content="https://myfeeds.site/assets/og-image.png">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -37,7 +37,7 @@
  "@context": "https://schema.org",
  "@type": "Article",
  "headline": "How to get a shop's product feed into WordPress",
- "description": "For bloggers with affiliate links, not shop owners: what a product feed is, when you can skip it, where your network keeps it and how it gets into WordPress.",
+ "description": "For bloggers, not shop owners: what an affiliate product feed or datafeed is, when to skip it, where your network keeps it and how to import it into WordPress.",
  "mainEntityOfPage": "https://myfeeds.site/articles/import-product-feed-wordpress/",
  "image": "https://myfeeds.site/assets/og-image.png",
  "inLanguage": "en",
@@ -92,6 +92,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "With AWIN, sometimes. For selected shops that accept affiliates automatically, sales made through the feed are credited before you have joined. That does not apply to all shops, so joining properly is the safe way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a datafeed the same as a product feed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Datafeed, data feed, product feed and product catalog are names for the same list: one row per product, with name, price, picture and your affiliate link. AWIN, for example, calls it a product data feed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a free plugin to import an affiliate product feed into WordPress?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, several. Our own plugin, MyFeeds, is free for one shop's feed: paste the link your network gives you, then pick products while you write and show them as cards in your post. AWIN has a free plugin of its own, Awin Data Feed, which shows products from an AWIN feed in widgets and shortcodes. A general importer like WP All Import is free too, but there you decide where every column goes."
    }
   }
  ]
@@ -600,8 +616,16 @@
       </div>
 
       <div>
-        <h3 class="sub-h">And two shorter ones</h3>
+        <h3 class="sub-h">And four shorter ones</h3>
         <div class="faq">
+          <details name="faq">
+            <summary>Is a datafeed the same as a product feed?</summary>
+            <div class="a"><p>Yes. Datafeed, data feed, product feed and product catalog are names for the same list: one row per product, with name, price, picture and your affiliate link. AWIN, for example, calls it a product data feed.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Is there a free plugin to import an affiliate product feed into WordPress?</summary>
+            <div class="a"><p>Yes, several. Our own plugin, MyFeeds, is free for one shop's feed: paste the link your network gives you, then pick products while you write and show them as cards in your post.</p><p>AWIN has a free plugin of its own, Awin Data Feed, which shows products from an AWIN feed in widgets and shortcodes. A general importer like WP All Import is free too, but there you decide where every column goes.</p></div>
+          </details>
           <details name="faq">
             <summary>Can I add my own margin to the prices in a feed?</summary>
             <div class="a"><p>No. As an affiliate you do not sell anything. The shop sets the price and makes the sale, and you earn a commission on it.</p></div>
@@ -614,7 +638,7 @@
       </div>
 
       <details class="sources">
-        <summary>Sources (23)</summary>
+        <summary>Sources (25)</summary>
         <ol>
           <li><a href="https://success.awin.com/articles/en_US/Knowledge/Product-Data-Feed-FAQ" rel="noopener">Product data feeds: troubleshooting and FAQs</a> Awin. Who uses feeds, missing data, the Last Update column, AWIN's own plugin.</li>
           <li><a href="https://help.awin.com/developers/docs/downloading-feeds-using-create-a-feed" rel="noopener">Downloading feeds using Create-a-Feed</a> Awin help centre. Language first, columns, CSV variants.</li>
@@ -639,6 +663,8 @@
           <li><a href="https://developer.wordpress.org/plugins/cron/" rel="noopener">Cron</a> WordPress plugin handbook. When scheduled tasks run.</li>
           <li><a href="https://www.wpallimport.com/documentation/schedule-wordpress-imports/" rel="noopener">Schedule WordPress imports</a> WP All Import. The price, as shown in October 2026.</li>
           <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction" rel="noopener">Creators API, introduction</a> Amazon Associates. The ten qualifying sales.</li>
+          <li><a href="https://wordpress.org/plugins/awin-data-feed/" rel="noopener">Awin Data Feed</a> WordPress.org plugin page, read in December 2026. AWIN's own plugin, with widgets and shortcodes.</li>
+          <li><a href="https://wordpress.org/plugins/wp-all-import/" rel="noopener">WP All Import</a> WordPress.org plugin page, read in December 2026. The free version.</li>
         </ol>
       </details>
     </div>
