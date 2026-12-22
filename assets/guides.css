@@ -1,0 +1,87 @@
+/* Guides overview (/articles/). The page is written by
+   outreach/site-tools/guides-hub/build.py; change the list there, not here. */
+
+.gh-top{padding-block:6px 44px}
+.gh-head{display:grid;gap:10px}
+.gh-head h1{font-size:clamp(3rem,13vw,5.8rem);line-height:.9}
+.gh-head .lede{margin:0}
+@media (min-width:900px){
+  .gh-head{grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:48px}
+  .gh-head .lede{max-width:34ch;padding-bottom:10px}
+  .gh-top{padding-block:28px 72px}
+}
+
+/* Featured: the newest guide large, two more beside it */
+.gh-feat{display:grid;gap:16px;margin-top:28px}
+@media (min-width:960px){.gh-feat{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:20px;margin-top:40px}}
+.gh-side{display:grid;gap:16px}
+@media (min-width:960px){.gh-side{gap:20px;grid-template-rows:1fr 1fr}}
+.gh-f{position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -32px rgba(8,4,24,.75);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.gh-f figure{margin:0;overflow:hidden;aspect-ratio:16/9;background:#D9D5E3}
+.gh-f img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gh-f .t{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px;flex:1}
+.gh-f.big h2{font-size:clamp(1.75rem,4.6vw,2.7rem);line-height:1;max-width:20ch}
+.gh-f.big .t>p:not(.gh-k){font-size:1.06rem;color:var(--ink-2);max-width:52ch}
+.gh-f.small h3{font-size:1.24rem;line-height:1.08}
+.gh-f.small .t>p:not(.gh-k){color:var(--ink-2);font-size:.96rem}
+/* The two beside it stay compact: picture left, title right */
+.gh-f.small{flex-direction:row}
+.gh-f.small figure{flex:0 0 38%;aspect-ratio:auto;min-height:132px}
+.gh-f.small .t{padding:14px 14px 16px;justify-content:center;gap:6px}
+.gh-f.small .t>p:not(.gh-k){display:none}
+.gh-f.small h3{font-size:1.08rem}
+@media (min-width:960px){
+  .gh-f.big .t{padding:24px 28px 28px}
+  .gh-f.small figure{flex-basis:40%}
+  .gh-f.small .t{padding:18px 18px 20px}
+  .gh-f.small h3{font-size:1.24rem}
+}
+@media (min-width:1180px){.gh-f.small .t>p:not(.gh-k){display:block}}
+.gh-f u,.gh-card u{margin-top:auto;padding-top:4px;font-weight:600;text-underline-offset:3px;text-decoration-thickness:1.5px}
+
+/* Label row: topic, minutes, "New" */
+.gh-k{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.gh-k .tp{color:var(--violet)}
+.gh-k .lbl{background:var(--ink);color:#fff;border-radius:99px;padding:3px 8px;letter-spacing:.05em}
+.gh-new{background:var(--orange);color:var(--ink);border-radius:99px;padding:3px 8px;letter-spacing:.05em}
+
+/* All guides: filter chips + grid */
+.gh-all{padding-block:52px 64px}
+@media (min-width:900px){.gh-all{padding-block:80px 96px}}
+.gh-bar{display:grid;gap:16px;margin-bottom:26px}
+.gh-bar h2{font-size:clamp(2rem,7vw,3.2rem);line-height:1}
+@media (min-width:900px){.gh-bar{gap:22px;margin-bottom:34px}}
+.gh-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding:2px var(--gut) 6px}
+.gh-chips::-webkit-scrollbar{display:none}
+@media (min-width:900px){.gh-chips{flex-wrap:wrap;overflow:visible;margin:0;padding:2px}}
+.gh-chips button{flex:none;display:inline-flex;align-items:center;gap:8px;font:600 .95rem/1 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:10px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.gh-chips button:hover{border-color:var(--ink)}
+.gh-chips button span{font-size:.76rem;background:var(--board);border-radius:99px;padding:3px 7px}
+.gh-chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gh-chips button[aria-pressed="true"] span{background:var(--orange);color:var(--ink)}
+.gh-chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.gh-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+@media (min-width:900px){.gh-grid{gap:22px}}
+.gh-card{display:flex;flex-direction:column;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.gh-card[hidden]{display:none}
+.gh-card figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#D9D5E3}
+.gh-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gh-card .t{display:flex;flex-direction:column;gap:8px;padding:16px 18px 20px;flex:1}
+.gh-card h3{font-size:1.26rem;line-height:1.1}
+.gh-card .t>p:not(.gh-k){color:var(--ink-2);font-size:.97rem}
+.gh-anchor{display:block;position:relative;top:-90px;height:0}
+
+@media (hover:hover){
+  .gh-f:hover,.gh-card:hover{transform:translateY(-4px)}
+  .gh-card:hover{box-shadow:0 24px 44px -24px rgba(40,30,70,.55)}
+  .gh-f:hover img,.gh-card:hover img{transform:scale(1.05)}
+}
+.gh-f:focus-visible,.gh-card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* Motion, only with .mo (JS on, motion allowed). Without it everything simply shows. */
+.mo .gh-f.big img{animation:gh-zoom 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gh-zoom{from{scale:1.08}to{scale:1}}
+.mo .rv{opacity:.15;translate:0 22px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.mo .rv.in{opacity:1;translate:0 0}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
