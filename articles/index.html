@@ -25,13 +25,15 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/blog/affiliate-links-not-getting-clicks/reader-phone-1376.webp" as="image" imagesrcset="/assets/blog/affiliate-links-not-getting-clicks/reader-phone-800.webp 800w, /assets/blog/affiliate-links-not-getting-clicks/reader-phone-1376.webp 1376w" imagesizes="(min-width:960px) 760px, 100vw">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/guides.css">
 <script>
 /* Motion gate, before first paint. Nothing on this page waits for script:
    without "mo" (no JS, reduced motion) there are simply no transitions. */
 !function(d){d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches)d.classList.add('mo')}catch(e){}}(document.documentElement);
 </script>
-<!-- The guides, in the order of the page. A new guide gets a card in its topic band AND a line here. -->
+<!-- Written by outreach/site-tools/guides-hub/build.py. A new guide: add it there and run it. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,15 +51,60 @@
     "@type": "ItemList",
     "numberOfItems": 9,
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "How to make money blogging in 2026", "url": "https://myfeeds.site/articles/make-money-blogging/" },
-      { "@type": "ListItem", "position": 2, "name": "Is blogging still worth it in 2027?", "url": "https://myfeeds.site/articles/is-blogging-still-worth-it/" },
-      { "@type": "ListItem", "position": 3, "name": "Why readers don't click your affiliate links", "url": "https://myfeeds.site/articles/affiliate-links-not-getting-clicks/" },
-      { "@type": "ListItem", "position": 4, "name": "Why old affiliate posts stop earning", "url": "https://myfeeds.site/articles/why-affiliate-posts-stop-earning/" },
-      { "@type": "ListItem", "position": 5, "name": "How to make a holiday gift guide for your blog", "url": "https://myfeeds.site/articles/holiday-gift-guide/" },
-      { "@type": "ListItem", "position": 6, "name": "Affiliate links on Pinterest: what's allowed in 2026", "url": "https://myfeeds.site/articles/pinterest-affiliate-links/" },
-      { "@type": "ListItem", "position": 7, "name": "How to get a shop's product feed into WordPress", "url": "https://myfeeds.site/articles/import-product-feed-wordpress/" },
-      { "@type": "ListItem", "position": 8, "name": "Affiliate shop on WordPress: do you need one?", "url": "https://myfeeds.site/articles/affiliate-shop-wordpress/" },
-      { "@type": "ListItem", "position": 9, "name": "Is the free MyFeeds plugin enough?", "url": "https://myfeeds.site/articles/myfeeds-free-plugin/" }
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Why readers don't click your affiliate links",
+        "url": "https://myfeeds.site/articles/affiliate-links-not-getting-clicks/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Is blogging still worth it in 2027?",
+        "url": "https://myfeeds.site/articles/is-blogging-still-worth-it/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to make a holiday gift guide for your blog",
+        "url": "https://myfeeds.site/articles/holiday-gift-guide/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Affiliate links on Pinterest: what's allowed in 2026",
+        "url": "https://myfeeds.site/articles/pinterest-affiliate-links/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Is the free MyFeeds plugin enough?",
+        "url": "https://myfeeds.site/articles/myfeeds-free-plugin/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "How to make money blogging in 2026",
+        "url": "https://myfeeds.site/articles/make-money-blogging/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Why old affiliate posts stop earning",
+        "url": "https://myfeeds.site/articles/why-affiliate-posts-stop-earning/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "How to get a shop's product feed into WordPress",
+        "url": "https://myfeeds.site/articles/import-product-feed-wordpress/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "Affiliate shop on WordPress: do you need one?",
+        "url": "https://myfeeds.site/articles/affiliate-shop-wordpress/"
+      }
     ]
   }
 }
@@ -98,69 +145,82 @@
 <main id="main">
 <div class="open">
   <div class="wrap">
-    <section class="hero" aria-labelledby="h-hero">
-      <div>
+    <section class="gh-top" aria-labelledby="h-hero">
+      <div class="gh-head">
         <h1 id="h-hero">Guides.</h1>
         <p class="lede">For bloggers who earn with what they recommend, or plan to.</p>
-        <nav class="nets jump" aria-label="Jump to a topic">
-          <a href="#earning">Earning with a blog</a>
-          <a href="#pinterest">Pinterest</a>
-          <a href="#products">Showing affiliate products</a>
-          <a href="#myfeeds">Getting started with MyFeeds</a>
-        </nav>
       </div>
-
-      <article class="pinned start" aria-labelledby="h-start">
-        <p class="ov-k"><span>Start here</span><span>13 min read</span></p>
-        <h2 id="h-start"><a href="/articles/make-money-blogging/" data-cta="start">How to make money blogging in 2026</a></h2>
-        <p>A blog can still earn, and affiliate links can pay from the first sale.</p>
-        <ul class="ticks">
-          <li>Four ways a blog earns</li>
-          <li>Where readers come from</li>
-          <li>A first-year plan</li>
-        </ul>
-        <u>Read the guide</u>
-      </article>
+      <div class="gh-feat">
+      <a class="gh-f big" href="/articles/affiliate-links-not-getting-clicks/" data-cta="feat-guide-clicks" data-date="2026-12-06">
+        <figure><img src="/assets/blog/affiliate-links-not-getting-clicks/reader-phone-800.webp" srcset="/assets/blog/affiliate-links-not-getting-clicks/reader-phone-800.webp 800w, /assets/blog/affiliate-links-not-getting-clicks/reader-phone-1376.webp 1376w" sizes="(min-width:960px) 760px, 100vw" width="1376" height="768" alt="A reader scrolling a blog post on her phone on the sofa" fetchpriority="high"></figure>
+        <div class="t"><p class="gh-k"><span class="lbl">Latest guide</span><span class="tp">Clicks &amp; sales</span><span>8 min read</span></p><h2>Why readers don&#x27;t click your affiliate links</h2><p>Where readers&#x27; eyes go when they skim a post, and five ways to put your picks right there.</p><u>Read the guide</u></div>
+      </a>
+      <div class="gh-side">
+      <a class="gh-f small" href="/articles/is-blogging-still-worth-it/" data-cta="feat-guide-worth-it" data-date="2026-12-04">
+        <figure><img src="/assets/blog/is-blogging-still-worth-it/shop-morning-800.webp" srcset="/assets/blog/is-blogging-still-worth-it/shop-morning-800.webp 800w, /assets/blog/is-blogging-still-worth-it/shop-morning-1376.webp 1376w" sizes="(min-width:960px) 220px, 100vw" width="1376" height="768" alt="A laptop on a sunny kitchen table showing an online shop" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Earning with a blog</span><span>10 min</span></p><h3>Is blogging still worth it in 2027?</h3><p>What the blogs that keep growing do differently since Google changed, and how to bring that into your blog.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-f small" href="/articles/make-money-blogging/" data-cta="feat-start" data-date="2026-10-11">
+        <figure><img src="/assets/blog/make-money-blogging/cover-800.webp" srcset="/assets/blog/make-money-blogging/cover-800.webp 800w, /assets/blog/make-money-blogging/cover-1376.webp 1376w" sizes="(min-width:960px) 220px, 100vw" width="1376" height="768" alt="A laptop by the window showing a blog post with three products, a notebook and coffee" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="lbl">Start here</span><span class="tp">Earning with a blog</span><span>13 min</span></p><h3>How to make money blogging in 2026</h3><p>A blog can still earn, and affiliate links can pay from the first sale.</p><u>Read the guide</u></div>
+      </a>
+      </div>
+      </div>
     </section>
   </div>
 </div>
 
-<section class="band board" id="earning" aria-labelledby="h-earning">
-  <div class="wrap chap">
-    <div class="head">
-      <h2 id="h-earning">Earning with a blog</h2>
-      <p>How a blog earns, and keeps earning.</p>
+<section class="band board gh-all" id="all" aria-labelledby="h-all">
+  <div class="wrap">
+    <span class="gh-anchor" id="earning"></span><span class="gh-anchor" id="pinterest"></span><span class="gh-anchor" id="products"></span>
+    <div class="gh-bar">
+      <h2 id="h-all">All guides</h2>
+      <div class="gh-chips" role="group" aria-label="Show guides by topic">
+        <button type="button" data-topic="all" data-cta="filter-all" aria-pressed="true">All <span>9</span></button>
+        <button type="button" data-topic="earning" data-cta="filter-earning" aria-pressed="false">Earning with a blog <span>2</span></button>
+        <button type="button" data-topic="clicks" data-cta="filter-clicks" aria-pressed="false">Clicks &amp; sales <span>3</span></button>
+        <button type="button" data-topic="pinterest" data-cta="filter-pinterest" aria-pressed="false">Pinterest <span>1</span></button>
+        <button type="button" data-topic="products" data-cta="filter-products" aria-pressed="false">Product feeds &amp; shops <span>2</span></button>
+        <button type="button" data-topic="myfeeds" data-cta="filter-myfeeds" aria-pressed="false">MyFeeds <span>1</span></button>
+      </div>
     </div>
-    <div class="guides two">
-      <a class="h" href="/articles/is-blogging-still-worth-it/" data-cta="guide-worth-it"><span class="k"><span>10 min</span></span><h3>Is blogging still worth it in 2027?</h3><span>What the blogs that keep growing do differently since Google changed, and how to bring that into your blog.</span><u>Read the guide</u></a>
-      <a class="h" href="/articles/affiliate-links-not-getting-clicks/" data-cta="guide-clicks"><span class="k"><span>8 min</span></span><h3>Why readers don't click your affiliate links</h3><span>Where readers' eyes go when they skim a post, and five ways to put your picks right there.</span><u>Read the guide</u></a>
-      <a class="h" href="/articles/why-affiliate-posts-stop-earning/" data-cta="guide-old-posts"><span class="k"><span>12 min</span></span><h3>Why old affiliate posts stop earning</h3><span>Find the links that stopped paying. Ten posts, about 90 minutes, no tool needed.</span><u>Read the guide</u></a>
-      <a class="h" href="/articles/holiday-gift-guide/" data-cta="guide-gift"><span class="k"><span>12 min</span></span><h3>How to make a holiday gift guide for your blog</h3><span>When to publish, a layout to copy, and how to keep prices right through Black Friday and up to Christmas.</span><u>Read the guide</u></a>
-    </div>
-  </div>
-</section>
-
-<section class="band ink" id="pinterest" aria-labelledby="h-pinterest">
-  <div class="wrap chap">
-    <div class="head">
-      <h2 id="h-pinterest">Pinterest</h2>
-      <p>Affiliate links are allowed on pins, under a few conditions.</p>
-    </div>
-    <div class="guides two">
-      <a class="h" href="/articles/pinterest-affiliate-links/" data-cta="guide-pinterest"><span class="k"><span>12 min</span></span><h3>Affiliate links on Pinterest: what's allowed in 2026</h3><span>What Pinterest asks, how to disclose, what Amazon's terms say, and where pins can lead.</span><u>Read the guide</u></a>
-    </div>
-  </div>
-</section>
-
-<section class="band paper" id="products" aria-labelledby="h-products">
-  <div class="wrap chap">
-    <div class="head">
-      <h2 id="h-products">Showing affiliate products</h2>
-      <p>In a post, or on a shop page.</p>
-    </div>
-    <div class="guides two">
-      <a class="h" href="/articles/import-product-feed-wordpress/" data-cta="guide-feed"><span class="k"><span>12 min</span></span><h3>How to get a shop's product feed into WordPress</h3><span>What a product feed is, whether you need one, and where your affiliate network keeps it.</span><u>Read the guide</u></a>
-      <a class="h" href="/articles/affiliate-shop-wordpress/" data-cta="guide-shop"><span class="k"><span>12 min</span></span><h3>Affiliate shop on WordPress: do you need one?</h3><span>Five questions tell you. If the answer is yes, start with 50 products.</span><u>Read the guide</u></a>
+    <div class="gh-grid">
+      <a class="gh-card" href="/articles/affiliate-links-not-getting-clicks/" data-cta="guide-clicks" data-topic="clicks" data-date="2026-12-06" style="view-transition-name:g-affiliate-links-not-getting-clicks">
+        <figure><img src="/assets/blog/affiliate-links-not-getting-clicks/reader-phone-800.webp" srcset="/assets/blog/affiliate-links-not-getting-clicks/reader-phone-800.webp 800w, /assets/blog/affiliate-links-not-getting-clicks/reader-phone-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A reader scrolling a blog post on her phone on the sofa" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Clicks &amp; sales</span><span>8 min</span></p><h3>Why readers don&#x27;t click your affiliate links</h3><p>Where readers&#x27; eyes go when they skim a post, and five ways to put your picks right there.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/is-blogging-still-worth-it/" data-cta="guide-worth-it" data-topic="earning" data-date="2026-12-04" style="view-transition-name:g-is-blogging-still-worth-it">
+        <figure><img src="/assets/blog/is-blogging-still-worth-it/shop-morning-800.webp" srcset="/assets/blog/is-blogging-still-worth-it/shop-morning-800.webp 800w, /assets/blog/is-blogging-still-worth-it/shop-morning-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A laptop on a sunny kitchen table showing an online shop" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Earning with a blog</span><span>10 min</span></p><h3>Is blogging still worth it in 2027?</h3><p>What the blogs that keep growing do differently since Google changed, and how to bring that into your blog.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/holiday-gift-guide/" data-cta="guide-gift" data-topic="clicks" data-date="2026-10-18" style="view-transition-name:g-holiday-gift-guide">
+        <figure><img src="/assets/blog/holiday-gift-guide/cover-800.webp" srcset="/assets/blog/holiday-gift-guide/cover-800.webp 800w, /assets/blog/holiday-gift-guide/cover-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A tablet showing a gift guide between presents wrapped in kraft paper" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Clicks &amp; sales</span><span>12 min</span></p><h3>How to make a holiday gift guide for your blog</h3><p>When to publish, a layout to copy, and how to keep prices right through Black Friday and up to Christmas.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/pinterest-affiliate-links/" data-cta="guide-pinterest" data-topic="pinterest" data-date="2026-10-12" style="view-transition-name:g-pinterest-affiliate-links">
+        <figure><img src="/assets/blog/pinterest-affiliate-links/cover-800.webp" srcset="/assets/blog/pinterest-affiliate-links/cover-800.webp 800w, /assets/blog/pinterest-affiliate-links/cover-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A woman on the sofa scrolling inspiration photos on her phone" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Pinterest</span><span>12 min</span></p><h3>Affiliate links on Pinterest: what&#x27;s allowed in 2026</h3><p>What Pinterest asks, how to disclose, what Amazon&#x27;s terms say, and where pins can lead.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/myfeeds-free-plugin/" data-cta="guide-free-plugin" data-topic="myfeeds" data-date="2026-10-12" style="view-transition-name:g-myfeeds-free-plugin">
+        <figure><img src="/assets/blog/myfeeds-free-plugin/cover-800.webp" srcset="/assets/blog/myfeeds-free-plugin/cover-800.webp 800w, /assets/blog/myfeeds-free-plugin/cover-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A laptop showing a blog post with three product cards between the paragraphs" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">MyFeeds</span><span>6 min</span></p><h3>Is the free MyFeeds plugin enough?</h3><p>For one shop, yes. See where it stops and what paid plans add.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/make-money-blogging/" data-cta="start" data-topic="earning" data-date="2026-10-11" style="view-transition-name:g-make-money-blogging">
+        <figure><img src="/assets/blog/make-money-blogging/cover-800.webp" srcset="/assets/blog/make-money-blogging/cover-800.webp 800w, /assets/blog/make-money-blogging/cover-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A laptop by the window showing a blog post with three products, a notebook and coffee" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="lbl">Start here</span><span class="tp">Earning with a blog</span><span>13 min</span></p><h3>How to make money blogging in 2026</h3><p>A blog can still earn, and affiliate links can pay from the first sale.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/why-affiliate-posts-stop-earning/" data-cta="guide-old-posts" data-topic="clicks" data-date="2026-10-02" style="view-transition-name:g-why-affiliate-posts-stop-earning">
+        <figure><img src="/assets/blog/why-affiliate-posts-stop-earning/cover-800.webp" srcset="/assets/blog/why-affiliate-posts-stop-earning/cover-800.webp 800w, /assets/blog/why-affiliate-posts-stop-earning/cover-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A blogger going through her older posts at her desk in the evening" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Clicks &amp; sales</span><span>12 min</span></p><h3>Why old affiliate posts stop earning</h3><p>Find the links that stopped paying. Ten posts, about 90 minutes, no tool needed.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/import-product-feed-wordpress/" data-cta="guide-feed" data-topic="products" data-date="2026-10-02" style="view-transition-name:g-import-product-feed-wordpress">
+        <figure><img src="/assets/blog/import-product-feed-wordpress/cover-800.webp" srcset="/assets/blog/import-product-feed-wordpress/cover-800.webp 800w, /assets/blog/import-product-feed-wordpress/cover-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A laptop showing a product list beside product cards with pictures" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Product feeds &amp; shops</span><span>12 min</span></p><h3>How to get a shop&#x27;s product feed into WordPress</h3><p>What a product feed is, whether you need one, and where your affiliate network keeps it.</p><u>Read the guide</u></div>
+      </a>
+      <a class="gh-card" href="/articles/affiliate-shop-wordpress/" data-cta="guide-shop" data-topic="products" data-date="2026-10-02" style="view-transition-name:g-affiliate-shop-wordpress">
+        <figure><img src="/assets/blog/affiliate-shop-wordpress/cover-800.webp" srcset="/assets/blog/affiliate-shop-wordpress/cover-800.webp 800w, /assets/blog/affiliate-shop-wordpress/cover-1376.webp 1376w" sizes="(min-width:1240px) 400px, (min-width:700px) 50vw, 100vw" width="1376" height="768" alt="A tablet showing an online shop with sneakers, a beanie and a hoodie" loading="lazy" decoding="async"></figure>
+        <div class="t"><p class="gh-k"><span class="tp">Product feeds &amp; shops</span><span>12 min</span></p><h3>Affiliate shop on WordPress: do you need one?</h3><p>Five questions tell you. If the answer is yes, start with 50 products.</p><u>Read the guide</u></div>
+      </a>
     </div>
   </div>
 </section>
@@ -171,8 +231,7 @@
       <h2 id="h-myfeeds">Getting started with MyFeeds</h2>
       <p>Our WordPress plugin for product cards.</p>
     </div>
-    <div class="guides two">
-      <a class="h" href="/articles/myfeeds-free-plugin/" data-cta="guide-free-plugin"><span class="k"><span>6 min</span></span><h3>Is the free MyFeeds plugin enough?</h3><span>For one shop, yes. See where it stops and what paid plans add.</span><u>Read the guide</u></a>
+    <div class="guides">
       <a class="h" href="/install/" data-cta="next-install"><span class="k"><span>Four steps</span></span><h3>Set up MyFeeds</h3><span>From installing the plugin to publishing your first product cards.</span><u>Open the install guide</u></a>
       <a class="h" href="/networks/" data-cta="next-networks"><span class="k"><span>11 networks</span></span><h3>Find your affiliate network</h3><span>Which networks give you a feed link, and which a file.</span><u>See the networks</u></a>
       <a class="h" href="/shop-the-look/" data-cta="next-look"><span class="k"><span>Every plan</span></span><h3>Shop the look on your photos</h3><span>Dots on your photo lead readers to each product, through your affiliate link.</span><u>See how it works</u></a>
@@ -208,6 +267,7 @@
 </footer>
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/guides.js" defer></script>
 <script src="/assets/back-to-top.js" defer></script>
 <script src="/assets/consent.js" defer></script>
 </body>
