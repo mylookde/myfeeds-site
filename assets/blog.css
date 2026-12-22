@@ -242,3 +242,4 @@
   .bl-err td{margin-top:6px;color:var(--ink)}
   .bl-err td::before{content:"What to do: ";font-weight:600}
 }
+.bl-body p.bl-quote{margin:1.2em 0 1.4em;padding:14px 18px;border-left:4px solid #FC9000;background:#fff;border-radius:0 10px 10px 0;font:600 17px/1.5 var(--sans);color:var(--ink)}
