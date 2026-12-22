@@ -46,6 +46,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://myfeeds.site/articles/valentines-gift-guide/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://myfeeds.site/articles/amazon-creators-api/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
