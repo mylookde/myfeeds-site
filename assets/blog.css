@@ -229,3 +229,16 @@
 .bl-glance b{color:var(--ink)}
 .bl-glance s{color:var(--ink-3);font-size:13px}
 @media (max-width:560px){.bl-glance .bl-g-for{display:none}.bl-glance tbody th img{width:36px;height:36px}}
+/* Two-column fact tables (Creators API guide) */
+.bl-api tbody th span{display:block;margin-top:4px;font:400 14px/1.45 var(--sans);color:var(--ink-2)}
+.bl-api code{font-size:.86em}
+.bl-api td{vertical-align:top}
+.bl-api tbody th{vertical-align:top}
+@media (max-width:560px){
+  .bl-err thead{display:none}
+  .bl-err tr{display:block;padding:12px 0;border-top:1px solid #EFEDF4}
+  .bl-err tbody tr:first-child{border-top:0}
+  .bl-err th,.bl-err td{display:block;border:0;padding:0 6px}
+  .bl-err td{margin-top:6px;color:var(--ink)}
+  .bl-err td::before{content:"What to do: ";font-weight:600}
+}

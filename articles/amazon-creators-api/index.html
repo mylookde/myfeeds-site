@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="p:domain_verify" content="0f13dbb87c7b78ab08817667740c2df2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Amazon Creators API: access, limits and your WordPress blog</title>
+<meta name="description" content="The Creators API is how a blog shows Amazon products with their picture and today&#x27;s price. Who gets access, how to set it up, and what to do until you qualify.">
+<link rel="canonical" href="https://myfeeds.site/articles/amazon-creators-api/">
+<meta name="theme-color" content="#5B45A8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MyFeeds">
+<meta property="og:url" content="https://myfeeds.site/articles/amazon-creators-api/">
+<meta property="og:title" content="Amazon Creators API: access, limits and your WordPress blog">
+<meta property="og:description" content="Amazon Creators API for bloggers: the ten-sales rule, getting your credentials, the limits, what Amazon&#x27;s licence lets you show, and the errors you&#x27;ll see.">
+<meta property="og:image" content="https://myfeeds.site/assets/blog/amazon-creators-api/cover-1376.webp">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://myfeeds.site/articles/amazon-creators-api/">
+<meta name="twitter:title" content="Amazon Creators API: access, limits and your WordPress blog">
+<meta name="twitter:description" content="Amazon Creators API for bloggers: the ten-sales rule, getting your credentials, the limits, what Amazon&#x27;s licence lets you show, and the errors you&#x27;ll see.">
+<meta name="twitter:image" content="https://myfeeds.site/assets/blog/amazon-creators-api/cover-1376.webp">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<script>
+/* Motion gate, before first paint. Nothing on this page waits for script:
+   without "mo" (no JS, reduced motion) there are simply no transitions. */
+!function(d){d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches)d.classList.add('mo')}catch(e){}}(document.documentElement);
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Amazon's Creators API: how bloggers get access, and what it lets you show",
+ "description": "The Creators API is how a blog shows Amazon products with their picture and today's price. Who gets access, how to set it up, and what to do until you qualify.",
+ "mainEntityOfPage": "https://myfeeds.site/articles/amazon-creators-api/",
+ "image": "https://myfeeds.site/assets/blog/amazon-creators-api/cover-1376.webp",
+ "inLanguage": "en",
+ "datePublished": "2026-12-22",
+ "author": {
+  "@type": "Organization",
+  "name": "MyFeeds",
+  "url": "https://myfeeds.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "MyFeeds",
+  "url": "https://myfeeds.site/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://myfeeds.site/logo.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does the Product Advertising API 5.0 still work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Amazon retired it in 2026, and requests to it now come back with an error that says it's deprecated. Old Access Keys don't work with the Creators API either: create a new credential in Associates Central, under Tools, Creators API."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use the Creators API without ten sales?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Amazon opens it to accounts with at least ten qualified sales in the last 30 days, and there's no trial or test access. Until then, link Amazon products by their ASIN with your tracking ID, which needs no API."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do I find my Creators API credentials?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Associates Central, under Tools, Creators API. Only the primary account owner can create them. Amazon shows the secret once, so copy or download it right away. If it's lost, delete that credential and create a new one."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I save Amazon product images on my blog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Amazon's associate licence doesn't let you store its product pictures, not even in your media library. Show them from Amazon's image servers through the API, or use your own photos of the product."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the Creators API work for Amazon UK, Germany or Canada?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It covers 22 Amazon stores, among them amazon.com, amazon.co.uk, amazon.de, amazon.ca and amazon.com.au. One credential works for all of them, as long as you're an associate in that store and use its partner tag."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long can I show an Amazon price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amazon recommends refreshing prices every hour. A price that's refreshed less often needs the date and time next to it, and no Amazon data may be kept for longer than 24 hours."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body data-page="articles/amazon-creators-api/">
+<a class="skip" href="#main">Skip to the article</a>
+<div class="open-top">
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="/" translate="no" aria-label="MyFeeds home"><span><img src="/assets/home/logo-52.webp" alt="" width="22" height="22"></span>MyFeeds</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing" data-cta="nav-pricing">Pricing</a>
+        <a href="/ecommerce/">Shop plan</a>
+        <a href="/networks/">Networks</a>
+        <a href="/articles/" aria-current="page">Guides</a>
+        <a href="/install/">Install</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <div class="top-r">
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+        <a class="cta cta-sm" data-cta="header" href="/#pricing">Get started</a>
+      </div>
+      <div class="menu" id="menu" hidden>
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Plans and prices</a>
+        <a href="/ecommerce/">Shop plan</a>
+        <a href="/networks/">Affiliate networks</a>
+        <a href="/articles/" aria-current="page">Guides</a>
+        <a href="/install/">Install guide</a>
+        <a href="/#faq">Questions</a>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main id="main" class="bl">
+<article class="bl-post">
+  <header class="bl-head">
+    <p class="bl-cat"><a href="/articles/">Guides</a> · Product feeds &amp; shops</p>
+    <h1>Amazon&#8217;s Creators API: how bloggers get access, and what it lets you show</h1>
+    <p class="bl-dek">The Creators API is how your blog shows Amazon products with their picture and today&#8217;s price. Here&#8217;s who gets access, how to set it up, and what to post until you qualify.</p>
+    <p class="bl-meta"><span>9 min read</span><span>For Amazon associates with a blog</span></p>
+  </header>
+
+  <figure class="bl-cover">
+    <img src="/assets/blog/amazon-creators-api/cover-1376.webp" srcset="/assets/blog/amazon-creators-api/cover-800.webp 800w, /assets/blog/amazon-creators-api/cover-1376.webp 1376w" sizes="(min-width:1152px) 1120px, 100vw" width="1376" height="768" alt="A laptop on a wooden desk showing three product cards, next to an opened parcel and a coffee" fetchpriority="high">
+  </figure>
+
+  <div class="bl-layout">
+  <div class="bl-body">
+    <p>Picture your favourite Amazon find in one of your posts: its photo, today's price and a button, right under the sentence that says why you love it. Readers see what you mean without leaving the page, and the price they see is the current one.</p>
+    <p><strong>On a blog, Amazon allows that one way: through its Creators API.</strong> It's the interface Amazon opens to associates whose links sell, and in 2026 it replaced the older Product Advertising API. That's why many tutorials still describe keys and steps that no longer work. This guide is the current version: who gets access, how to set it up, what Amazon's rules let you show, and what to do until your account qualifies.</p>
+
+    <h2 id="what-it-is">What the Creators API is, and what changed</h2>
+    <p>An API is a door for software. Through the Creators API, a WordPress plugin can ask Amazon for a product's title, picture and price by its ASIN, or search Amazon's catalogue for you, and get an answer it may show on your blog, with your affiliate link.</p>
+    <p>It's the successor of the Product Advertising API 5.0, which most Amazon plugins used for years. Amazon retired that one in spring 2026: requests to it now come back with an error saying it's deprecated. For you, three things changed:</p>
+    <ul>
+      <li><strong>New credentials.</strong> Your old Access Key and Secret Key don't work with the Creators API. You create a credential ID and a secret in Associates Central instead.</li>
+      <li><strong>A clear bar for access.</strong> Amazon opens the API to accounts with ten qualified sales in the last 30 days. More on that below.</li>
+      <li><strong>A plugin that speaks the new API.</strong> If your plugin still asks for an Access Key, it's built for the old one.</li>
+    </ul>
+
+    <h2 id="do-you-need-it">Do you need it?</h2>
+    <p>Only for some things. A plain affiliate link to Amazon never needs the API:</p>
+    <figure class="bl-fig bl-glance bl-api">
+      <table>
+        <thead><tr><th scope="col">What you want on your blog</th><th scope="col">API needed?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A text link to a product, with your tracking ID</th><td>No</td></tr>
+          <tr><th scope="row">Your own photo of a product, linked to Amazon</th><td>No</td></tr>
+          <tr><th scope="row">Amazon's product picture</th><td><b>Yes</b></td></tr>
+          <tr><th scope="row">The current Amazon price</th><td><b>Yes</b></td></tr>
+          <tr><th scope="row">Searching Amazon from your WordPress editor</th><td><b>Yes</b></td></tr>
+        </tbody>
+      </table>
+    </figure>
+    <p>The reason is Amazon's associate licence: you may not save Amazon's product pictures yourself, and Amazon's data has to stay fresh. The API is how both reach your page the way Amazon allows.</p>
+
+    <h2 id="access">Who gets access</h2>
+    <p>There are two steps, and they're easy to mix up:</p>
+    <ol class="sub">
+      <li>
+        <h3>Amazon accepts you as an associate</h3>
+        <p>After you sign up, Amazon reviews your account once your links have brought at least three qualified sales within the first 180 days. Your own orders don't count.</p>
+      </li>
+      <li>
+        <h3>Your account qualifies for the API</h3>
+        <p>The Creators API answers once your account has at least ten qualified sales in the last 30 days. Before that, requests are refused with the message <code>AssociateNotEligible</code>. There's no trial or test access.</p>
+      </li>
+    </ol>
+    <p>Ten sales in 30 days is about one every three days. If you're not there yet, the last part of this guide shows what works in the meantime, because those sales come from readers clicking, not from the API.</p>
+    <p><strong>Access can pause.</strong> If your account goes 30 days in a row without a qualified sale, the API stops answering. It comes back on its own within two days after your next referred sales ship.</p>
+
+    <h2 id="credentials">Getting your credentials, step by step</h2>
+    <p>Only the primary owner of the Associates account can do this.</p>
+    <ol class="sub">
+      <li>
+        <h3>Open the Creators API in Associates Central</h3>
+        <p>Sign in to Associates Central for your Amazon store, open <strong>Tools</strong> and choose <strong>Creators API</strong>.</p>
+      </li>
+      <li>
+        <h3>Create an application</h3>
+        <p>Choose <strong>Create Application</strong> and give it a name, your blog's name for example. Amazon allows two applications per store.</p>
+      </li>
+      <li>
+        <h3>Add a credential</h3>
+        <p>Choose <strong>Add New Credential</strong>. Amazon shows a credential ID, a secret and a version. Copy all three or download them as a file right away: Amazon shows the secret only once. Each application can have two credentials.</p>
+      </li>
+      <li>
+        <h3>Enter them in your plugin</h3>
+        <p>Together with your partner tag, the tracking ID you use in your links, such as <code>yourblog-20</code>. Keep the secret like a password.</p>
+      </li>
+    </ol>
+    <p>The version tells which region the credential signs in through: 3.1 for North America (the US, Canada, Mexico and Brazil), 3.2 for Europe, India and the Middle East, 3.3 for Japan, Singapore and Australia. One credential works for every Amazon store where you're an associate, with that store's partner tag.</p>
+
+    <h2 id="rules">What Amazon lets you show, and for how long</h2>
+    <p>Amazon's associate licence sets a few rules for everything that comes through the API. A good plugin follows them for you; here's what they are, so you can tell:</p>
+    <ul>
+      <li><strong>Pictures: show, don't copy.</strong> You may not store Amazon's product pictures on your server or in your media library. Your page shows them straight from Amazon's image servers, and even the link to a picture may be kept for 24 hours at most.</li>
+      <li><strong>Everything else: a day at most.</strong> Title, price and other product data may be kept for up to 24 hours. After that, they're fetched fresh.</li>
+      <li><strong>Prices: current, or with a time stamp.</strong> Amazon recommends refreshing prices every hour. A price refreshed less often needs the date and time next to it, such as &#8220;Amazon.com price: $32.77 (as of 14:11 PST)&#8221;, plus Amazon's short note that prices and availability can change. On the day of the refresh, the time alone is enough.</li>
+      <li><strong>Amazon's text, credited.</strong> When your page shows text from Amazon, such as a product title, it says in plain view that certain content comes from Amazon. The licence gives the wording.</li>
+    </ul>
+    <p>Your affiliate disclosure stays the same: a card with Amazon's picture is still an affiliate link. More on wording in our guide to <a href="/articles/pinterest-affiliate-links/">affiliate links on Pinterest</a>.</p>
+
+    <h2 id="limits">How much you can ask for</h2>
+    <p>Every account starts with one request per second and 8,640 requests a day for its first 30 days. After that, Amazon adjusts the limit every day by the shipped revenue your links brought in the last 30 days, up to ten requests per second.</p>
+    <p>One request can return up to ten products, so that's up to 86,400 product lookups a day from the start. It stays plenty as long as your plugin keeps Amazon's answers for the hour or day Amazon allows, instead of asking again on every page view. The same goes for signing in: the token a plugin gets is valid for an hour, and Amazon limits plugins that ask for a new one on every request.</p>
+
+    <h2 id="errors">When Amazon says no</h2>
+    <p>These are the messages you're most likely to see in a plugin's error notice, and what to do about each:</p>
+    <figure class="bl-fig bl-glance bl-api bl-err">
+      <table>
+        <thead><tr><th scope="col">Message, and what it means</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>AssociateNotEligible</code><span>Fewer than ten qualified sales in the last 30 days.</span></th><td>Keep linking by ASIN. The API answers once your account qualifies.</td></tr>
+          <tr><th scope="row"><code>InvalidClient</code>, <code>Unauthorized</code><span>The credential ID or secret is wrong, or the sign-in expired.</span></th><td>Copy the credential again, or create a new one.</td></tr>
+          <tr><th scope="row"><code>InvalidPartnerTag</code>, <code>InvalidAssociate</code><span>The partner tag doesn't belong to this account or store.</span></th><td>Use the tracking ID from the same Associates account and store.</td></tr>
+          <tr><th scope="row"><code>ThrottleException</code>, <code>TooManyRequests</code><span>Too many requests at once.</span></th><td>Wait and try again. A good plugin does this on its own.</td></tr>
+          <tr><th scope="row"><code>ItemNotAccessible</code><span>Amazon doesn't offer this product through the API.</span></th><td>Link it by its ASIN instead.</td></tr>
+          <tr><th scope="row">&#8220;Product Advertising API is deprecated&#8221;<span>Your plugin still uses the old API.</span></th><td>Update the plugin, or switch to one built for the Creators API.</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <h2 id="wordpress">Using it on a WordPress blog</h2>
+    <p>You don't need to write any code. A plugin built for the Creators API handles the sign-in, the limits and the rules. Before you choose one, check four things:</p>
+    <ul>
+      <li>It asks for a credential ID and a secret, not an Access Key.</li>
+      <li>It keeps Amazon's data for a day at most, and shows a time stamp when a price is older than an hour.</li>
+      <li>It never copies Amazon's pictures into your media library.</li>
+      <li>It still lets you add Amazon products by their link or ASIN, for the days the API doesn't answer.</li>
+    </ul>
+    <p>We make MyFeeds for exactly this, and it works in three steps:</p>
+    <ol class="sub">
+      <li>
+        <h3>Connect Amazon's API</h3>
+        <p>Enter your credential ID, secret and partner tag. A test shows right away whether the details are wrong, your account doesn't qualify yet, or everything works.</p>
+      </li>
+      <li>
+        <h3>Pick products while you write</h3>
+        <p>Search Amazon in the WordPress editor and place a product right below the sentence that recommends it, with Amazon's title, picture and price.</p>
+      </li>
+      <li>
+        <h3>Let it keep to Amazon's rules</h3>
+        <p>MyFeeds keeps Amazon's data for a day at most, shows a price older than an hour with the time Amazon gave it, and never copies Amazon's pictures.</p>
+      </li>
+    </ol>
+    <p><a class="more" href="/networks/#amazon" data-cta="amazon-how">How MyFeeds works with Amazon</a></p>
+
+    <aside class="bl-try" aria-labelledby="try-h">
+      <h3 id="try-h">Not at ten sales yet? Start without the API</h3>
+      <p>Add Amazon products by their link or ASIN, with your tracking ID, in the free plugin. When your account qualifies, connect Amazon's API in the same plugin.</p>
+      <a class="cta" data-cta="mid" href="/install/">Get the free plugin</a>
+      <p class="calm">Free plugin to start. Paid plans from $12 a month, each with a 14-day free trial.</p>
+    </aside>
+
+    <h2 id="meanwhile">Before you qualify: what works now</h2>
+    <p>Those ten sales come from readers who click, and getting them to click needs no API. Four things work today:</p>
+    <ul>
+      <li><strong>Link by ASIN.</strong> Every Amazon product has an ASIN, and a link with your tracking ID earns the same commission with or without the API.</li>
+      <li><strong>Show your own photos.</strong> A photo of the product in your home, with a link to Amazon, is yours to use. With MyFeeds you can put tappable dots right on it: <a href="/shop-the-look/">shop the look on your own photos</a>.</li>
+      <li><strong>Put the pick where readers look.</strong> Most readers skim, so a pick right below the sentence that recommends it gets seen. Our guide on <a href="/articles/affiliate-links-not-getting-clicks/">why readers don't click affiliate links</a> has five ways.</li>
+      <li><strong>Add shops beyond Amazon.</strong> Many brands also run affiliate programs on networks whose product data includes picture and price. <a href="/networks/">See which networks</a>.</li>
+    </ul>
+    <p>When the sales add up, the API is one form away, and your best Amazon picks can show their picture and today's price.</p>
+
+
+    <h2 id="questions">Questions people ask</h2>
+    <div class="faq">
+      <details name="faq" open>
+        <summary>Does the Product Advertising API 5.0 still work?</summary>
+        <div class="a"><p>No. Amazon retired it in 2026, and requests to it now come back with an error that says it's deprecated. Old Access Keys don't work with the Creators API either: create a new credential in Associates Central, under Tools, Creators API.</p></div>
+      </details>
+      <details name="faq">
+        <summary>Can I use the Creators API without ten sales?</summary>
+        <div class="a"><p>No. Amazon opens it to accounts with at least ten qualified sales in the last 30 days, and there's no trial or test access. Until then, link Amazon products by their ASIN with your tracking ID, which needs no API.</p></div>
+      </details>
+      <details name="faq">
+        <summary>Where do I find my Creators API credentials?</summary>
+        <div class="a"><p>In Associates Central, under Tools, Creators API. Only the primary account owner can create them. Amazon shows the secret once, so copy or download it right away. If it's lost, delete that credential and create a new one.</p></div>
+      </details>
+      <details name="faq">
+        <summary>Can I save Amazon product images on my blog?</summary>
+        <div class="a"><p>No. Amazon's associate licence doesn't let you store its product pictures, not even in your media library. Show them from Amazon's image servers through the API, or use your own photos of the product.</p></div>
+      </details>
+      <details name="faq">
+        <summary>Does the Creators API work for Amazon UK, Germany or Canada?</summary>
+        <div class="a"><p>Yes. It covers 22 Amazon stores, among them amazon.com, amazon.co.uk, amazon.de, amazon.ca and amazon.com.au. One credential works for all of them, as long as you're an associate in that store and use its partner tag.</p></div>
+      </details>
+      <details name="faq">
+        <summary>How long can I show an Amazon price?</summary>
+        <div class="a"><p>Amazon recommends refreshing prices every hour. A price that's refreshed less often needs the date and time next to it, and no Amazon data may be kept for longer than 24 hours.</p></div>
+      </details>
+    </div>
+
+    <details class="sources">
+      <summary>Sources (13)</summary>
+      <ol>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction" rel="noopener">Amazon: Creators API, introduction</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding/register-for-creators-api" rel="noopener">Amazon: Register for the Creators API</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/migrating-to-creatorsapi-from-paapi" rel="noopener">Amazon: Migrating from PA-API 5.0 to the Creators API</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation" rel="noopener">Amazon: PA-API 5.0 deprecation</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates" rel="noopener">Amazon: API rates</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/best-programming-practices" rel="noopener">Amazon: Best programming practices (caching)</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/troubleshooting/error-codes-and-messages" rel="noopener">Amazon: Error codes and messages</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl" rel="noopener">Amazon: Using cURL (sign-in and token)</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/api-reference/operations/get-items" rel="noopener">Amazon: GetItems</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/api-reference/operations/search-items" rel="noopener">Amazon: SearchItems</a></li>
+        <li><a href="https://affiliate-program.amazon.com/creatorsapi/docs/en-us/locale-reference" rel="noopener">Amazon: Locale reference</a></li>
+        <li><a href="https://affiliate-program.amazon.com/help/operating/policies/#Associates%20Program%20IP%20License" rel="noopener">Amazon Associates Program Policies, IP License</a></li>
+        <li><a href="https://affiliate-program.amazon.com/help/node/topic/G8TW5AE9XL2VX9VM" rel="noopener">Amazon Associates Help: who can join (three sales in 180 days)</a></li>
+      </ol>
+    </details>
+  </div>
+
+  <aside class="bl-side" aria-label="In this article">
+    <div class="bl-side-in">
+      <nav class="bl-toc" aria-labelledby="toc-h">
+        <p class="bl-k" id="toc-h">In this article</p>
+        <ol>
+          <li><a href="#what-it-is">What the Creators API is</a></li>
+          <li><a href="#do-you-need-it">Do you need it?</a></li>
+          <li><a href="#access">Who gets access</a></li>
+          <li><a href="#credentials">Getting your credentials</a></li>
+          <li><a href="#rules">What Amazon lets you show</a></li>
+          <li><a href="#limits">How much you can ask for</a></li>
+          <li><a href="#errors">When Amazon says no</a></li>
+          <li><a href="#wordpress">Using it on a WordPress blog</a></li>
+          <li><a href="#meanwhile">Before you qualify</a></li>
+          <li><a href="#questions">Questions people ask</a></li>
+        </ol>
+      </nav>
+      <div class="bl-side-box">
+        <p><b>Turn your blog's affiliate links into eye-catching product cards readers actually click.</b> MyFeeds builds them from the product data of the shops you're an affiliate for, Amazon included.</p>
+        <a class="more" href="/#pricing" data-cta="side-plans">See the plans</a>
+      </div>
+    </div>
+  </aside>
+  </div>
+</article>
+
+<div class="bl-end">
+  <aside class="bl-about" aria-labelledby="end-h">
+    <p class="bl-k">MyFeeds</p>
+    <h2 id="end-h">Turn your blog's affiliate links into eye-catching product cards readers actually click.</h2>
+    <p>MyFeeds builds the cards from the product data of the shops you're an affiliate for, with Amazon's picture and price once your account qualifies. You just pick the products while you write.</p>
+    <div class="go">
+      <a class="cta" data-cta="final" href="/#pricing">Add product cards to my posts</a>
+      <p class="calm">Free plugin to start. Paid plans from $12 a month, each with a 14-day free trial.</p>
+      <p class="calm">Want to see them first? <a class="more" data-cta="final-free" href="/install/">Start with the free plugin</a>.</p>
+    </div>
+  </aside>
+
+  <nav class="bl-more" aria-labelledby="more-h">
+    <h2 id="more-h">Keep reading</h2>
+    <ul>
+      <li><a href="/articles/affiliate-links-not-getting-clicks/" data-cta="next-clicks"><b>Why readers don't click your affiliate links</b><span>Where readers' eyes go when they skim a post, and five ways to put your picks there.</span></a></li>
+      <li><a href="/articles/pinterest-affiliate-links/" data-cta="next-pinterest"><b>Affiliate links on Pinterest: what's allowed in 2026</b><span>What Pinterest asks, how to disclose, and what Amazon's terms say.</span></a></li>
+      <li><a href="/articles/import-product-feed-wordpress/" data-cta="next-feed"><b>How to import an affiliate product feed into a WordPress blog</b><span>What a product feed is, and where your affiliate network keeps it.</span></a></li>
+    </ul>
+  </nav>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><b translate="no">MyFeeds</b><span>Affiliate product feeds for WordPress</span></div>
+    <nav aria-label="Site">
+      <a href="/ecommerce/">Shop plan</a>
+      <a href="/install/">Install guide</a>
+      <a href="/networks/">Affiliate networks</a>
+      <a href="/articles/">Guides</a>
+      <a href="/affiliates/">Become an affiliate</a>
+      <a href="https://wordpress.org/plugins/myfeeds-affiliate-feed-manager/" rel="noopener">Free plugin on WordPress.org</a>
+      <a href="/imprint/">Imprint</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refund policy</a>
+    </nav>
+    <span>© 2026 MyFeeds. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="/assets/checkout-return.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/back-to-top.js" defer></script>
+<script src="/assets/consent.js" defer></script>
+</body>
+</html>
